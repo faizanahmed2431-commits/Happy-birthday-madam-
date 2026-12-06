@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#EFE5D3">
+<meta name="robots" content="noindex,nofollow">
+<title>A gift for you</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#EFE5D3;--paper:#FBF6EC;--ink:#3A2A22;--rose:#A8435A;--muted:#7C6A5C;--line:#D8C9B1;--serif:'Fraunces',Georgia,serif;--hand:'Caveat','Bradley Hand',cursive}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--serif);line-height:1.65;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden;height:100svh}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+
+/* Gate */
+.gate{position:fixed;inset:0;z-index:20;border:0;background:var(--cream);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;font:inherit;cursor:pointer;padding:1.5rem;text-align:center;transition:transform 1s cubic-bezier(.7,0,.2,1)}
+.gate[hidden]{display:none}
+.gate.open{transform:translateY(-100%)}
+.seal{width:7.5rem;height:7.5rem;border-radius:50%;background:var(--rose);display:grid;place-items:center;box-shadow:0 0 0 .6rem rgba(168,67,90,.15);animation:beat 2.4s ease-in-out infinite}
+.seal svg{width:3rem;height:3rem;fill:var(--cream)}
+@keyframes beat{50%{transform:scale(1.07)}}
+.gate-text{font-size:1.6rem;font-weight:600;line-height:1.2}
+.gate-hint{font-family:var(--hand);font-size:1.5rem;color:var(--muted)}
+
+/* Page */
+main{max-width:40rem;margin:0 auto;padding:max(3rem,env(safe-area-inset-top)) 1.25rem calc(6rem + env(safe-area-inset-bottom))}
+.hero{min-height:78svh;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(3.4rem,17vw,7rem);line-height:.95;font-weight:600;margin:0;letter-spacing:-.02em;overflow-wrap:anywhere}
+.sub{font-family:var(--hand);font-size:1.8rem;color:var(--rose);margin:1rem 0 0}
+h2{font-size:1.9rem;font-weight:600;line-height:1.2;margin:0}
+
+.letter{background:var(--paper);padding:2rem 1.6rem;border-radius:.4rem;box-shadow:0 1px 0 var(--line),0 14px 30px -16px rgba(58,42,34,.4);margin:1rem 0 4rem}
+.letter p{margin:0 0 1.1rem;font-size:1.12rem}
+.letter .sign{font-family:var(--hand);font-size:2rem;color:var(--rose);margin:1.6rem 0 0}
+
+.voice{display:flex;align-items:center;gap:1rem;background:var(--paper);padding:1rem 1.3rem 1rem 1rem;border-radius:4rem;margin:0 0 4.5rem;box-shadow:0 1px 0 var(--line),0 12px 26px -16px rgba(58,42,34,.4)}
+.round{flex:none;width:3.4rem;height:3.4rem;border-radius:50%;border:0;background:var(--rose);color:var(--cream);cursor:pointer;display:grid;place-items:center;padding:0}
+.round svg{width:1.4rem;height:1.4rem;fill:currentColor}
+.voice .meta{flex:1;min-width:0}
+.voice .label{font-size:1.05rem;font-weight:600;line-height:1.3}
+.bar{height:.3rem;background:var(--line);border-radius:1rem;margin-top:.55rem;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--rose)}
+
+.grid{display:grid;gap:2.4rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));margin-top:2rem}
+.polaroid{margin:0;background:var(--paper);padding:.7rem .7rem .4rem;box-shadow:0 1px 0 var(--line),0 14px 26px -14px rgba(58,42,34,.45)}
+.polaroid:nth-child(odd){transform:rotate(-1.6deg)}
+.polaroid:nth-child(even){transform:rotate(1.4deg)}
+.shot{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.shot:disabled{cursor:default}
+.shot img,.ph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.ph{background:#E4D6BD;color:var(--muted);display:grid;place-items:center;text-align:center;padding:1rem;font-size:.95rem}
+figcaption{font-family:var(--hand);font-size:1.5rem;text-align:center;padding:.6rem 0 .4rem;line-height:1.2}
+
+.end{text-align:center;font-size:1.7rem;font-weight:600;line-height:1.3;margin:5.5rem 0 0}
+
+.music{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:5;box-shadow:0 8px 20px -8px rgba(58,42,34,.6)}
+
+dialog{border:0;padding:0;background:transparent;max-width:94vw;max-height:90vh;overflow:visible}
+dialog::backdrop{background:rgba(30,20,15,.88)}
+dialog img{display:block;max-width:94vw;max-height:86vh;border-radius:.3rem}
+
+@media (prefers-reduced-motion:reduce){.seal{animation:none}.gate{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="locked">
+
+<button class="gate" id="gate" aria-label="Open your gift">
+  <span class="seal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2.1 0 3.8 1.1 5.6 3.2 1.8-2.1 3.5-3.2 5.6-3.2 3.7 0 5.5 3.9 4 7.3C19.500 16.400 12 21 12 21z"/></svg></span>
+  <span class="gate-text" id="gname"></span>
+  <span class="gate-hint">turn your sound on</span>
+</button>
+
+<main>
+  <section class="hero">
+    <h1 id="hname"></h1>
+    <p class="sub" id="sub"></p>
+  </section>
+
+  <section class="letter" id="letter"></section>
+
+  <section class="voice" id="voiceBox">
+    <button class="round" id="vbtn" aria-label="Play voice note"></button>
+    <div class="meta">
+      <div class="label" id="vlabel"></div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+  </section>
+
+  <section id="photos">
+    <h2 id="ptitle"></h2>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <p class="end" id="end"></p>
+</main>
+
+<button class="round music" id="mbtn" aria-label="Music" aria-pressed="false"></button>
+
+<dialog id="lb" aria-label="Photo"><img id="lbimg" alt=""></dialog>
+
+<script>
+/* ============================================================
+   EDIT THIS BLOCK ONLY. Everything on the page comes from here.
+   - Put photos in a folder called "photos" next to this file.
+   - Put your song and voice note next to this file too.
+   - Leave song or voice as "" to hide it.
+   ============================================================ */
+const G = {
+  name: "Name",
+  from: "Your name",
+  subtitle: "I made this just for you.",
+  song: "song.mp3",
+  voice: "voice.mp3",
+  voiceLabel: "A voice note for you",
+  letter: [
+    "Write your first paragraph here. Say what you would say if you had their full attention for one minute.",
+    "Write your second paragraph here. A small memory or inside joke works better than big words.",
+    "Write your last paragraph here. End with something you really mean."
+  ],
+  photosTitle: "Some of my favourite moments",
+  photos: [
+    { src: "photos/1.jpg", caption: "Caption one" },
+    { src: "photos/2.jpg", caption: "Caption two" },
+    { src: "photos/3.jpg", caption: "Caption three" },
+    { src: "photos/4.jpg", caption: "Caption four" }
+  ],
+  closing: "That’s all. Thank you for being you."
+};
+/* ============================================================ */
+
+const $ = s => document.querySelector(s);
+const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const ICON = {
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>'
+};
+
+document.title = 'For ' + G.name;
+$('#gname').textContent = G.name + ', tap to open';
+$('#hname').textContent = 'For ' + G.name;
+$('#sub').textContent = G.subtitle;
+$('#end').textContent = G.closing;
+
+const letter = $('#letter');
+G.letter.forEach(p => letter.append(mk('p', null, p)));
+letter.append(mk('p', 'sign', '— ' + G.from));
+
+/* Photos */
+if (!G.photos.length) $('#photos').remove();
+else {
+  $('#ptitle').textContent = G.photosTitle;
+  G.photos.forEach(p => {
+    const f = mk('figure', 'polaroid');
+    const b = mk('button', 'shot');
+    b.type = 'button';
+    const img = new Image();
+    img.alt = p.caption; img.loading = 'lazy'; img.src = p.src;
+    img.onerror = () => { img.replaceWith(mk('div', 'ph', 'Add photo: ' + p.src)); b.disabled = true; };
+    b.onclick = () => { $('#lbimg').src = p.src; $('#lbimg').alt = p.caption; $('#lb').showModal(); };
+    b.append(img);
+    f.append(b, mk('figcaption', null, p.caption));
+    $('#grid').append(f);
+  });
+}
+$('#lb').onclick = () => $('#lb').close();
+
+/* Audio */
+const song = G.song ? new Audio(G.song) : null;
+const voice = G.voice ? new Audio(G.voice) : null;
+let songWanted = false;
+const mbtn = $('#mbtn'), vbtn = $('#vbtn');
+
+if (song) { song.loop = true; song.volume = 0.6; mbtn.innerHTML = ICON.play; }
+else mbtn.remove();
+
+function setSong(on) {
+  songWanted = on;
+  if (!song) return;
+  if (on) song.play().catch(() => {}); else song.pause();
+  mbtn.innerHTML = on ? ICON.pause : ICON.play;
+  mbtn.setAttribute('aria-pressed', on);
+}
+if (song) mbtn.onclick = () => setSong(!songWanted);
+
+if (voice) {
+  $('#vlabel').textContent = G.voiceLabel;
+  vbtn.innerHTML = ICON.play;
+  vbtn.onclick = () => { if (voice.paused) voice.play().catch(() => {}); else voice.pause(); };
+  voice.onplay = () => { vbtn.innerHTML = ICON.pause; vbtn.setAttribute('aria-label', 'Pause voice note'); if (song) song.pause(); };
+  voice.onpause = voice.onended = () => {
+    vbtn.innerHTML = ICON.play; vbtn.setAttribute('aria-label', 'Play voice note');
+    if (songWanted && song) song.play().catch(() => {});
+  };
+  voice.ontimeupdate = () => { $('#bar').style.width = (voice.currentTime / (voice.duration || 1) * 100) + '%'; };
+} else $('#voiceBox').remove();
+
+/* Open the gift */
+$('#gate').onclick = () => {
+  const g = $('#gate');
+  g.classList.add('open');
+  document.body.classList.remove('locked');
+  setSong(true);
+  setTimeout(() => { g.hidden = true; }, 1100);
+};
+</script>
+</body>
+</html>
